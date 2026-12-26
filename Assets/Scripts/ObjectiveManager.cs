@@ -1,0 +1,90 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class ObjectiveManager : MonoBehaviour
+{
+    public static ObjectiveManager Instance { get; private set; }
+
+    private Text objectiveText;
+    private Text promptText;
+    private int step;
+
+    private readonly string[] objectives =
+    {
+        "Сними верхнюю одежду в прихожей",
+        "Найди коробку с новогодними украшениями",
+        "Укрась ёлку в гостиной",
+        "Проверь доставку у входной двери",
+        "Вечер только начинается..."
+    };
+
+    void Awake()
+    {
+        Instance = this;
+        BuildHud();
+        RefreshObjective();
+    }
+
+    void BuildHud()
+    {
+        Canvas canvas = new GameObject("Game HUD").AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.gameObject.AddComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        canvas.gameObject.AddComponent<GraphicRaycaster>();
+
+        objectiveText = MakeText(canvas.transform, new Vector2(0.02f, 0.96f),
+            new Vector2(0.48f, 0.12f), 20, TextAnchor.UpperLeft);
+        promptText = MakeText(canvas.transform, new Vector2(0.5f, 0.12f),
+            new Vector2(0.7f, 0.08f), 18, TextAnchor.MiddleCenter);
+        promptText.text = "";
+    }
+
+    Text MakeText(Transform parent, Vector2 anchor, Vector2 size, int fontSize, TextAnchor alignment)
+    {
+        GameObject go = new GameObject("HUD Text");
+        go.transform.SetParent(parent, false);
+        RectTransform rect = go.AddComponent<RectTransform>();
+        rect.anchorMin = anchor;
+        rect.anchorMax = anchor;
+        rect.pivot = new Vector2(anchor.x, anchor.y);
+        rect.sizeDelta = size;
+        Text text = go.AddComponent<Text>();
+        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.fontSize = fontSize;
+        text.color = Color.white;
+        text.alignment = alignment;
+        text.horizontalOverflow = HorizontalWrapMode.Wrap;
+        text.verticalOverflow = VerticalWrapMode.Overflow;
+        return text;
+    }
+
+    void Update()
+    {
+        if (promptText == null) return;
+        promptText.text = "";
+        Camera cam = Camera.main;
+        if (cam == null || Cursor.lockState != CursorLockMode.Locked) return;
+
+        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, 2.7f))
+        {
+            Interactable item = hit.collider.GetComponentInParent<Interactable>();
+            if (item != null)
+            {
+                promptText.text = item.prompt;
+                if (Input.GetKeyDown(KeyCode.E)) item.Interact();
+            }
+        }
+    }
+
+    public void CompleteCurrentObjective()
+    {
+        if (step < objectives.Length - 1) step++;
+        RefreshObjective();
+    }
+
+    void RefreshObjective()
+    {
+        if (objectiveText != null)
+            objectiveText.text = "ЗАДАЧА\n" + objectives[Mathf.Clamp(step, 0, objectives.Length - 1)];
+    }
+}
