@@ -15,6 +15,8 @@ public class IntruderAI : MonoBehaviour
     private bool active;
     private float alertTimer;
 
+    public bool IsActive => active;
+
     void Start()
     {
         Renderer body = GetComponent<Renderer>();
