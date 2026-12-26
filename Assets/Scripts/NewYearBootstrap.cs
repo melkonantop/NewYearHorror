@@ -84,10 +84,10 @@ public class NewYearBootstrap : MonoBehaviour
 
     void BuildQuestItems()
     {
-        BuildQuestObject("Coat and shoes", new Vector3(0f, 0.35f, -4.25f), new Vector3(0.65f, 0.7f, 0.35f), redMat, "coat", "E — снять куртку и обувь");
+        BuildQuestObject("Coat and shoes", new Vector3(0f, 0.35f, -3.05f), new Vector3(0.65f, 0.7f, 0.35f), redMat, "coat", "E — снять куртку и обувь");
         BuildQuestObject("Holiday decorations box", new Vector3(3.9f, 0.28f, 3.8f), new Vector3(0.75f, 0.5f, 0.65f), redMat, "decorations", "E — взять коробку с украшениями");
         BuildQuestObject("Tree decorations", new Vector3(-4.8f, 0.35f, 0.1f), new Vector3(0.55f, 0.45f, 0.45f), whiteMat, "tree", "E — украсить ёлку");
-        BuildQuestObject("Food delivery", new Vector3(0f, 0.3f, -3.15f), new Vector3(0.55f, 0.45f, 0.45f), woodMat, "delivery", "E — забрать доставку");
+        BuildQuestObject("Food delivery", new Vector3(0f, 0.3f, -4.55f), new Vector3(0.55f, 0.45f, 0.45f), woodMat, "delivery", "E — забрать доставку");
     }
 
     void BuildQuestObject(string label, Vector3 position, Vector3 scale, Material material, string questId, string prompt)
