@@ -26,7 +26,7 @@ public class HidingSpot : MonoBehaviour
         }
 
         occupied = !occupied;
-        occupant.SetHidden(occupied, hidePosition != null ? hidePosition.position : transform.position);
+        occupant.SetHidden(occupied, hidePosition != null ? hidePosition.position : transform.position, safeFromIntruder);
     }
 
     public bool IsOccupiedBy(PlayerController player)
