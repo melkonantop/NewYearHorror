@@ -98,6 +98,7 @@ public class PlayerController : MonoBehaviour
         {
             hiddenExitPosition = transform.position;
             hidden = true;
+            hiddenSafe = safeFromIntruder;
             controller.enabled = false;
             transform.position = position;
             controller.enabled = true;
