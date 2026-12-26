@@ -265,4 +265,86 @@ public class NewYearBootstrap : MonoBehaviour
         controller.cameraPivot = cameraObject.transform;
         cameraObject.AddComponent<FlashlightController>();
     }
+
+    void BuildBalcony()
+    {
+        Cube("Balcony floor", new Vector3(4.7f, -0.02f, 6.25f), new Vector3(3.0f, 0.18f, 2.5f), floorMat);
+        Cube("Balcony left rail", new Vector3(3.25f, 0.55f, 6.25f), new Vector3(0.12f, 1.1f, 2.5f), darkMat);
+        Cube("Balcony right rail", new Vector3(6.15f, 0.55f, 6.25f), new Vector3(0.12f, 1.1f, 2.5f), darkMat);
+        Cube("Balcony front rail", new Vector3(4.7f, 0.55f, 7.45f), new Vector3(3.0f, 1.1f, 0.12f), darkMat);
+        GameObject balconyDoor = Cube("Balcony door", new Vector3(3.85f, 1.1f, 5.02f), new Vector3(0.9f, 2.1f, 0.1f), woodMat);
+        balconyDoor.AddComponent<ApartmentDoor>();
+        Cube("Balcony table", new Vector3(5.35f, 0.55f, 6.75f), new Vector3(0.9f, 0.12f, 0.7f), woodMat);
+        // A distant observer silhouette, visible through the balcony opening.
+        GameObject observer = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        observer.name = "Distant watcher";
+        observer.transform.position = new Vector3(4.8f, 1.0f, 13.5f);
+        observer.transform.localScale = new Vector3(0.55f, 1.0f, 0.55f);
+        observer.GetComponent<Renderer>().material = darkMat;
+    }
+
+    void BuildHidingSpots()
+    {
+        BuildHideSpot("Шкаф", new Vector3(3.1f, 1.0f, 1.2f), new Vector3(3.1f, 0.9f, 0.2f), true);
+        BuildHideSpot("Под кроватью", new Vector3(-3.9f, 0.25f, -2.6f), new Vector3(-3.9f, 0.25f, -2.0f), false);
+        BuildHideSpot("Ванная", new Vector3(4.9f, 1.0f, -0.2f), new Vector3(4.3f, 0.2f, -0.2f), false);
+    }
+
+    void BuildHideSpot(string label, Vector3 position, Vector3 hidePosition, bool safe)
+    {
+        GameObject spot = Cube(label, position, new Vector3(0.85f, 1.9f, 0.55f), woodMat);
+        HidingSpot hiding = spot.AddComponent<HidingSpot>();
+        hiding.spotName = label;
+        hiding.safeFromIntruder = safe;
+        GameObject anchor = new GameObject(label + " hide position");
+        anchor.transform.position = hidePosition;
+        hiding.hidePosition = anchor.transform;
+    }
+
+    void BuildWindowsAndFuse()
+    {
+        GameObject livingWindow = Cube("Living room window", new Vector3(-3.8f, 1.8f, 4.86f), new Vector3(2.0f, 1.2f, 0.08f), whiteMat);
+        livingWindow.AddComponent<WindowInteractable>();
+        GameObject kitchenWindow = Cube("Kitchen window", new Vector3(4.0f, 1.8f, -4.86f), new Vector3(1.6f, 1.2f, 0.08f), whiteMat);
+        kitchenWindow.AddComponent<WindowInteractable>();
+        GameObject fuse = Cube("Apartment fuse box", new Vector3(1.2f, 1.45f, -4.65f), new Vector3(0.45f, 0.65f, 0.12f), darkMat);
+        fuse.AddComponent<PowerFuseBox>();
+    }
+
+    void BuildMandarins()
+    {
+        Vector3[] places =
+        {
+            new Vector3(-4.8f, 0.35f, 0.7f), new Vector3(-3.8f, 0.35f, 1.8f),
+            new Vector3(3.7f, 0.35f, 2.4f), new Vector3(4.8f, 0.35f, -2.2f),
+            new Vector3(-4.5f, 0.35f, -3.4f), new Vector3(0.8f, 0.35f, -3.8f)
+        };
+        for (int i = 0; i < places.Length; i++)
+        {
+            GameObject fruit = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            fruit.name = "Secret mandarin " + (i + 1);
+            fruit.transform.position = places[i];
+            fruit.transform.localScale = Vector3.one * 0.22f;
+            fruit.GetComponent<Renderer>().material = redMat;
+            fruit.AddComponent<MandarinCollectible>();
+        }
+    }
+
+    void BuildIntruder()
+    {
+        GameObject intruder = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        intruder.name = "Hooded intruder";
+        intruder.transform.position = new Vector3(0f, 1f, 4.2f);
+        intruder.transform.localScale = new Vector3(0.65f, 1.0f, 0.65f);
+        intruder.GetComponent<Renderer>().material = darkMat;
+        IntruderAI ai = intruder.AddComponent<IntruderAI>();
+        ai.patrolPoints = new Transform[2];
+        GameObject pointA = new GameObject("Intruder patrol A");
+        pointA.transform.position = new Vector3(-4f, 1f, 2f);
+        GameObject pointB = new GameObject("Intruder patrol B");
+        pointB.transform.position = new Vector3(4f, 1f, -2f);
+        ai.patrolPoints[0] = pointA.transform;
+        ai.patrolPoints[1] = pointB.transform;
+    }
+
 }
