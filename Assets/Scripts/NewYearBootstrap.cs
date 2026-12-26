@@ -3,9 +3,85 @@ using UnityEngine;
 public class NewYearBootstrap : MonoBehaviour
 {
     private Material wallMat, floorMat, woodMat, darkMat, whiteMat, greenMat, redMat;
+    private bool gameStarted;
+    private bool settingsOpen;
+    private float masterVolume = 0.12f;
+    private float mouseSensitivity = 2f;
 
     void Start()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        masterVolume = PlayerPrefs.GetFloat("NYH_VOLUME", 0.12f);
+        mouseSensitivity = PlayerPrefs.GetFloat("NYH_SENSITIVITY", 2f);
+    }
+
+    void OnGUI()
+    {
+        if (gameStarted) return;
+        float panelWidth = 440f;
+        float panelHeight = settingsOpen ? 390f : 340f;
+        GUILayout.BeginArea(new Rect(Screen.width / 2f - panelWidth / 2f,
+            Screen.height / 2f - panelHeight / 2f, panelWidth, panelHeight), GUI.skin.box);
+        GUILayout.Space(18);
+        GUILayout.Label("НОВОГОДНЯЯ НОЧЬ", CenteredStyle(30));
+        GUILayout.Space(24);
+
+        if (settingsOpen)
+        {
+            GUILayout.Label("Громкость");
+            masterVolume = GUILayout.HorizontalSlider(masterVolume, 0f, 0.5f);
+            GUILayout.Label(Mathf.RoundToInt(masterVolume * 200f) + "%");
+            GUILayout.Space(12);
+            GUILayout.Label("Чувствительность мыши");
+            mouseSensitivity = GUILayout.HorizontalSlider(mouseSensitivity, 0.5f, 5f);
+            GUILayout.Label(mouseSensitivity.ToString("0.0"));
+            GUILayout.Space(20);
+            if (GUILayout.Button("Сохранить", GUILayout.Height(42)))
+            {
+                PlayerPrefs.SetFloat("NYH_VOLUME", masterVolume);
+                PlayerPrefs.SetFloat("NYH_SENSITIVITY", mouseSensitivity);
+                PlayerPrefs.Save();
+                settingsOpen = false;
+            }
+            if (GUILayout.Button("Назад", GUILayout.Height(38))) settingsOpen = false;
+        }
+        else
+        {
+            if (GUILayout.Button("Новая игра", GUILayout.Height(48))) StartNewGame();
+            GUI.enabled = SaveGame.HasSave();
+            if (GUILayout.Button("Продолжить", GUILayout.Height(48))) ContinueGame();
+            GUI.enabled = true;
+            if (GUILayout.Button("Настройки", GUILayout.Height(42))) settingsOpen = true;
+            if (GUILayout.Button("Выход", GUILayout.Height(42))) Application.Quit();
+        }
+        GUILayout.EndArea();
+    }
+
+    GUIStyle CenteredStyle(int size)
+    {
+        GUIStyle style = new GUIStyle(GUI.skin.label);
+        style.fontSize = size;
+        style.alignment = TextAnchor.MiddleCenter;
+        style.fontStyle = FontStyle.Bold;
+        return style;
+    }
+
+    void StartNewGame()
+    {
+        SaveGame.Clear();
+        BuildGame();
+    }
+
+    void ContinueGame()
+    {
+        BuildGame();
+    }
+
+    void BuildGame()
+    {
+        if (gameStarted) return;
+        gameStarted = true;
         MandarinCollectible.ResetCounters();
         gameObject.AddComponent<WinterAmbience>();
         CreateMaterials();
