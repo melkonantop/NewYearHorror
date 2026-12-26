@@ -7,7 +7,7 @@ A first-person New Year horror prototype for Unity 6. The apartment is generated
 - First-person movement, mouse look, sprint and crouch.
 - Interact system with on-screen prompts.
 - Runtime apartment blockout with living room props, bedroom props, kitchen counter, fridge, Christmas tree and balcony.
-- Open/close doors and room light switches.
+- Open/close doors, room light switches and windows.\n- Two staged power outages and a hallway fuse-box interaction.\n- Optional dumpling-cooking sequence in the kitchen.
 - Intro quest chain: take off outerwear, get the decorations box from the balcony, decorate the tree, collect delivery, put groceries away.
 - Five hidden mandarin collectibles and a counter.
 - Flashlight on F.
@@ -44,4 +44,4 @@ The bootstrap creates the apartment and player at runtime. Remove or disable any
 
 ## Important status
 
-This is a larger playable foundation, not the finished full-length game yet. It has not been opened or tested in the user's Unity editor from this repository. The detailed apartment recreation, proper chapter progression, delivery/food/tea sequences, power outages and fuse box, final escape to the Alfa RM3, police ending, polished models/materials/lighting, menu/settings, and full save/continue flow remain to be built and tested.
+This is a larger playable foundation, not the finished full-length game yet. It has not been opened or tested in the user's Unity editor from this repository. The detailed apartment recreation, full delivery/food/tea sequences, final escape to the Alfa RM3, police ending, polished models/materials/lighting, main menu/settings, and full save/continue flow remain to be built and tested.
