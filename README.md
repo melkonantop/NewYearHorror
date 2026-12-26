@@ -8,19 +8,19 @@ A first-person New Year horror prototype for Unity 6. The apartment is generated
 - Interact system with on-screen prompts.
 - Runtime apartment blockout with living room props, bedroom props, kitchen counter, fridge, Christmas tree and balcony.
 - Open/close doors, room light switches and windows.
-- Two staged power outages and a hallway fuse-box interaction.
+- Two staged power outages and an in-apartment fuse-box interaction.
 - Optional dumpling-cooking sequence in the kitchen.
 - Intro quest chain: take off outerwear, get the decorations box from the balcony, decorate the tree, collect delivery, put groceries away.
-- Five hidden mandarin collectibles and a counter.
+- Six hidden mandarin collectibles and a counter.
 - Flashlight on F.
 - Closet and under-bed hiding interactions. The closet is safe; the bed is deliberately unsafe.
 - A hooded intruder with basic patrol, sight and running-noise awareness. It is activated after the intro quest chain.
+- An outdoor escape path and a basic Alfa RM3 interaction that triggers a simple ending screen once the intruder is active.
 - A small original Snake mini-game on the computer.
 - Procedurally generated, original low-volume winter ambience.
 - Main menu with New Game, Continue, Settings and Exit.
 - Settings for ambience volume and mouse sensitivity, saved between launches.
 - PlayerPrefs objective-stage and collectible-count save helpers.
-- PlayerPrefs stage and collectible-count save helpers.
 
 ## Setup in an existing Unity 6 project
 
@@ -49,4 +49,4 @@ The bootstrap creates the apartment and player at runtime. Remove or disable any
 
 ## Important status
 
-This is a larger playable foundation, not the finished full-length game yet. It has not been opened or tested in the user's Unity editor from this repository. The detailed apartment recreation, full delivery/food/tea sequences, final escape to the Alfa RM3, police ending, polished models/materials/lighting, main menu/settings, and full save/continue flow remain to be built and tested.
+This is a larger playable foundation, not the finished full-length game yet. It has not been opened or tested in the user's Unity editor from this repository. The apartment is still a primitive blockout, not a detailed recreation. Delivery, food and tea are represented only by simple quest interactions; the dumpling activity is a separate optional mini-sequence. The escape interaction currently triggers a simple ending screen, not a full motorcycle-driving section or police dialogue. The bathroom is only a placeholder hiding spot, the intruder AI is basic, and the save system does not yet restore the full world state. Polished models, materials, lighting, full narrative sequences and thorough playtesting remain outstanding.
