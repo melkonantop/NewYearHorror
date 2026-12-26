@@ -92,13 +92,21 @@ public class PlayerController : MonoBehaviour
 
     public void SetHidden(bool value, Vector3 position)
     {
-        hidden = value;
-        if (value)
+        if (value && !hidden)
         {
+            hiddenExitPosition = transform.position;
+            hidden = true;
             controller.enabled = false;
             transform.position = position;
             controller.enabled = true;
             if (cameraPivot != null) cameraPivot.localRotation = Quaternion.identity;
+        }
+        else if (!value && hidden)
+        {
+            hidden = false;
+            controller.enabled = false;
+            transform.position = hiddenExitPosition;
+            controller.enabled = true;
         }
     }
 }
