@@ -16,9 +16,11 @@ public class PlayerController : MonoBehaviour
     private bool hidden;
     private bool crouching;
     private Vector3 hiddenExitPosition;
+    private bool hiddenSafe;
     private float standingHeight = 1.75f;
 
     public bool IsHidden => hidden;
+    public bool IsHiddenSafe => hidden && hiddenSafe;
     public bool IsRunning => !crouching && Input.GetKey(KeyCode.LeftShift);
 
     void Awake()
@@ -90,7 +92,7 @@ public class PlayerController : MonoBehaviour
             cameraPivot.localPosition = new Vector3(0f, crouching ? 0.95f : 1.55f, 0f);
     }
 
-    public void SetHidden(bool value, Vector3 position)
+    public void SetHidden(bool value, Vector3 position, bool safeFromIntruder = true)
     {
         if (value && !hidden)
         {
