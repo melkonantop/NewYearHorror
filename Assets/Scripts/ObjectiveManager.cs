@@ -88,7 +88,7 @@ public class ObjectiveManager : MonoBehaviour
         }
     }
 
-    public void CompleteQuestItem(string questId)
+    public bool CompleteQuestItem(string questId)
     {
         string expected = step switch
         {
@@ -100,10 +100,11 @@ public class ObjectiveManager : MonoBehaviour
             _ => ""
         };
 
-        if (questId != expected) return;
+        if (questId != expected) return false;
         step = Mathf.Min(step + 1, objectives.Length - 1);
         SaveGame.SaveStage(step);
         RefreshObjective();
+        return true;
     }
 
     void RefreshObjective()
