@@ -92,6 +92,16 @@ public class PlayerController : MonoBehaviour
             cameraPivot.localPosition = new Vector3(0f, crouching ? 0.95f : 1.55f, 0f);
     }
 
+    public void Respawn(Vector3 position)
+    {
+        hidden = false;
+        hiddenSafe = false;
+        verticalVelocity = 0f;
+        controller.enabled = false;
+        transform.position = position;
+        controller.enabled = true;
+    }
+
     public void SetHidden(bool value, Vector3 position, bool safeFromIntruder = true)
     {
         if (value && !hidden)
