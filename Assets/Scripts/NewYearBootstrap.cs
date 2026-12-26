@@ -72,7 +72,8 @@ public class NewYearBootstrap : MonoBehaviour
         Cube("Computer desk", new Vector3(3.9f, 0.8f, 2.8f), new Vector3(2.5f, 0.12f, 0.9f), woodMat);
         GameObject monitor = Cube("Computer monitor", new Vector3(3.9f, 1.45f, 3.0f), new Vector3(1.0f, 0.65f, 0.1f), darkMat);
         monitor.AddComponent<ComputerArcade>();
-        Cube("Kitchen counter", new Vector3(3.8f, 0.85f, -2.8f), new Vector3(2.8f, 0.15f, 0.9f), whiteMat);
+        GameObject kitchenCounter = Cube("Kitchen counter", new Vector3(3.8f, 0.85f, -2.8f), new Vector3(2.8f, 0.15f, 0.9f), whiteMat);
+        kitchenCounter.AddComponent<KitchenCooking>();
         Cube("Fridge", new Vector3(5.0f, 1.2f, -4.0f), new Vector3(0.8f, 2.4f, 0.8f), whiteMat);
         Cube("Bed", new Vector3(-3.9f, 0.35f, -2.6f), new Vector3(2.4f, 0.45f, 3.0f), whiteMat);
         Cube("Bed headboard", new Vector3(-3.9f, 0.9f, -4.0f), new Vector3(2.5f, 1.1f, 0.18f), woodMat);
@@ -86,6 +87,7 @@ public class NewYearBootstrap : MonoBehaviour
         BuildQuestItems();
         BuildBalcony();
         BuildHidingSpots();
+        BuildWindowsAndFuse();
         BuildMandarins();
         BuildIntruder();
     }
