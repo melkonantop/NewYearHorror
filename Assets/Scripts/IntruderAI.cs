@@ -38,11 +38,11 @@ public class IntruderAI : MonoBehaviour
 
         Vector3 toPlayer = player.position - transform.position;
         float distance = toPlayer.magnitude;
-        bool visible = !controller.IsHidden &&
+        bool blocked = Physics.Raycast(transform.position + Vector3.up * 1.5f,
+            toPlayer.normalized, Mathf.Max(0.1f, distance - 0.45f), LayerMask.GetMask("Default"));
+        bool visible = !controller.IsHidden && !blocked &&
             distance <= sightDistance &&
-            Vector3.Angle(transform.forward, toPlayer) <= sightAngle &&
-            !Physics.Raycast(transform.position + Vector3.up * 1.5f, toPlayer.normalized, distance,
-                LayerMask.GetMask("Default"));
+            Vector3.Angle(transform.forward, toPlayer) <= sightAngle;
 
         if (visible || (!controller.IsHidden && controller.IsRunning && distance < hearingDistance))
         {
