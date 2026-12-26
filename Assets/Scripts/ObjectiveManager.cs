@@ -29,14 +29,14 @@ public class ObjectiveManager : MonoBehaviour
     {
         Canvas canvas = new GameObject("Game HUD").AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.gameObject.AddComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        CanvasScaler scaler = canvas.gameObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         canvas.gameObject.AddComponent<GraphicRaycaster>();
 
         objectiveText = MakeText(canvas.transform, new Vector2(0.02f, 0.96f),
-            new Vector2(0.48f, 0.12f), 20, TextAnchor.UpperLeft);
+            new Vector2(520f, 100f), 22, TextAnchor.UpperLeft);
         promptText = MakeText(canvas.transform, new Vector2(0.5f, 0.12f),
-            new Vector2(0.7f, 0.08f), 18, TextAnchor.MiddleCenter);
-        promptText.text = "";
+            new Vector2(700f, 55f), 20, TextAnchor.MiddleCenter);
     }
 
     Text MakeText(Transform parent, Vector2 anchor, Vector2 size, int fontSize, TextAnchor alignment)
@@ -47,6 +47,7 @@ public class ObjectiveManager : MonoBehaviour
         rect.anchorMin = anchor;
         rect.anchorMax = anchor;
         rect.pivot = new Vector2(anchor.x, anchor.y);
+        rect.anchoredPosition = Vector2.zero;
         rect.sizeDelta = size;
         Text text = go.AddComponent<Text>();
         text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
@@ -60,12 +61,11 @@ public class ObjectiveManager : MonoBehaviour
 
     void Update()
     {
-        if (promptText == null) return;
         promptText.text = "";
         Camera cam = Camera.main;
         if (cam == null || Cursor.lockState != CursorLockMode.Locked) return;
 
-        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, 2.7f))
+        if (Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, 2.8f))
         {
             Interactable item = hit.collider.GetComponentInParent<Interactable>();
             if (item != null)
@@ -76,15 +76,24 @@ public class ObjectiveManager : MonoBehaviour
         }
     }
 
-    public void CompleteCurrentObjective()
+    public void CompleteQuestItem(string questId)
     {
-        if (step < objectives.Length - 1) step++;
+        string expected = step switch
+        {
+            0 => "coat",
+            1 => "decorations",
+            2 => "tree",
+            3 => "delivery",
+            _ => ""
+        };
+
+        if (questId != expected) return;
+        step = Mathf.Min(step + 1, objectives.Length - 1);
         RefreshObjective();
     }
 
     void RefreshObjective()
     {
-        if (objectiveText != null)
-            objectiveText.text = "ЗАДАЧА\n" + objectives[Mathf.Clamp(step, 0, objectives.Length - 1)];
+        objectiveText.text = "ЗАДАЧА\n" + objectives[step];
     }
 }
