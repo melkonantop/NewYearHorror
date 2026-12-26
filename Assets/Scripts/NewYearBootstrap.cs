@@ -6,6 +6,7 @@ public class NewYearBootstrap : MonoBehaviour
 
     void Start()
     {
+        MandarinCollectible.ResetCounters();
         CreateMaterials();
         BuildLighting();
         BuildApartment();
