@@ -7,14 +7,16 @@ public class ObjectiveManager : MonoBehaviour
 
     private Text objectiveText;
     private Text promptText;
+    private Text collectibleText;
     private int step;
 
     private readonly string[] objectives =
     {
         "Сними верхнюю одежду в прихожей",
-        "Найди коробку с новогодними украшениями",
+        "Найди коробку с новогодними украшениями на балконе",
         "Укрась ёлку в гостиной",
-        "Проверь доставку у входной двери",
+        "Забери доставку у входной двери",
+        "Убери продукты в холодильник",
         "Вечер только начинается..."
     };
 
@@ -33,10 +35,10 @@ public class ObjectiveManager : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         canvas.gameObject.AddComponent<GraphicRaycaster>();
 
-        objectiveText = MakeText(canvas.transform, new Vector2(0.02f, 0.96f),
-            new Vector2(520f, 100f), 22, TextAnchor.UpperLeft);
-        promptText = MakeText(canvas.transform, new Vector2(0.5f, 0.12f),
-            new Vector2(700f, 55f), 20, TextAnchor.MiddleCenter);
+        objectiveText = MakeText(canvas.transform, new Vector2(0.02f, 0.96f), new Vector2(560f, 120f), 21, TextAnchor.UpperLeft);
+        promptText = MakeText(canvas.transform, new Vector2(0.5f, 0.12f), new Vector2(700f, 55f), 20, TextAnchor.MiddleCenter);
+        collectibleText = MakeText(canvas.transform, new Vector2(0.98f, 0.96f), new Vector2(220f, 55f), 18, TextAnchor.UpperRight);
+        MandarinCollectible.RegisterCounter(collectibleText);
     }
 
     Text MakeText(Transform parent, Vector2 anchor, Vector2 size, int fontSize, TextAnchor alignment)
@@ -46,7 +48,7 @@ public class ObjectiveManager : MonoBehaviour
         RectTransform rect = go.AddComponent<RectTransform>();
         rect.anchorMin = anchor;
         rect.anchorMax = anchor;
-        rect.pivot = new Vector2(anchor.x, anchor.y);
+        rect.pivot = anchor;
         rect.anchoredPosition = Vector2.zero;
         rect.sizeDelta = size;
         Text text = go.AddComponent<Text>();
@@ -84,11 +86,13 @@ public class ObjectiveManager : MonoBehaviour
             1 => "decorations",
             2 => "tree",
             3 => "delivery",
+            4 => "fridge",
             _ => ""
         };
 
         if (questId != expected) return;
         step = Mathf.Min(step + 1, objectives.Length - 1);
+        SaveGame.SaveStage(step);
         RefreshObjective();
     }
 
