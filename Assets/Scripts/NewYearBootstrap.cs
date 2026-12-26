@@ -51,7 +51,8 @@ public class NewYearBootstrap : MonoBehaviour
         Cube("Ceiling", new Vector3(0f, 3.1f, 0f), new Vector3(12f, 0.2f, 10f), whiteMat);
 
         // Outer walls. The front wall is split to leave a clear entrance.
-        Cube("Back wall", new Vector3(0f, 1.5f, 5f), new Vector3(12f, 3f, 0.2f), wallMat);
+        Cube("Back wall left", new Vector3(-1.35f, 1.5f, 5f), new Vector3(9.3f, 3f, 0.2f), wallMat);
+        Cube("Back wall right", new Vector3(5.2f, 1.5f, 5f), new Vector3(1.6f, 3f, 0.2f), wallMat);
         Cube("Left wall", new Vector3(-6f, 1.5f, 0f), new Vector3(0.2f, 3f, 10f), wallMat);
         Cube("Right wall", new Vector3(6f, 1.5f, 0f), new Vector3(0.2f, 3f, 10f), wallMat);
         Cube("Front left wall", new Vector3(-4.3f, 1.5f, -5f), new Vector3(3.4f, 3f, 0.2f), wallMat);
