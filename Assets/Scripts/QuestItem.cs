@@ -15,8 +15,7 @@ public class QuestItem : MonoBehaviour
 
     void Complete()
     {
-        if (ObjectiveManager.Instance != null)
-            ObjectiveManager.Instance.CompleteQuestItem(questId);
-        gameObject.SetActive(false);
+        if (ObjectiveManager.Instance != null && ObjectiveManager.Instance.CompleteQuestItem(questId))
+            gameObject.SetActive(false);
     }
 }
