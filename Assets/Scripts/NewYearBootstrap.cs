@@ -166,6 +166,7 @@ public class NewYearBootstrap : MonoBehaviour
         BuildWindowsAndFuse();
         BuildMandarins();
         BuildIntruder();
+        BuildEscapeRoute();
     }
 
     void BuildQuestItems()
@@ -345,6 +346,35 @@ public class NewYearBootstrap : MonoBehaviour
         pointB.transform.position = new Vector3(4f, 1f, -2f);
         ai.patrolPoints[0] = pointA.transform;
         ai.patrolPoints[1] = pointB.transform;
+    }
+
+
+    void BuildEscapeRoute()
+    {
+        Cube("Snowy escape path", new Vector3(0f, -0.08f, -8.0f), new Vector3(5.5f, 0.12f, 7.0f), whiteMat);
+        Cube("Street curb", new Vector3(0f, -0.02f, -11.5f), new Vector3(9f, 0.2f, 0.35f), darkMat);
+        GameObject bike = Cube("Alfa RM3 motorcycle", new Vector3(0f, 0.55f, -9.0f), new Vector3(0.65f, 0.55f, 1.65f), darkMat);
+        bike.AddComponent<FinalEscape>();
+        GameObject frontWheel = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        frontWheel.name = "Alfa front wheel";
+        frontWheel.transform.position = new Vector3(0f, 0.32f, -9.75f);
+        frontWheel.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        frontWheel.transform.localScale = new Vector3(0.55f, 0.16f, 0.55f);
+        frontWheel.GetComponent<Renderer>().material = darkMat;
+        GameObject rearWheel = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        rearWheel.name = "Alfa rear wheel";
+        rearWheel.transform.position = new Vector3(0f, 0.32f, -8.25f);
+        rearWheel.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+        rearWheel.transform.localScale = new Vector3(0.55f, 0.16f, 0.55f);
+        rearWheel.GetComponent<Renderer>().material = darkMat;
+        Cube("Street lamp post", new Vector3(-3.2f, 2.0f, -9.0f), new Vector3(0.12f, 4f, 0.12f), darkMat);
+        GameObject lamp = new GameObject("Street lamp glow");
+        Light glow = lamp.AddComponent<Light>();
+        glow.type = LightType.Point;
+        glow.color = new Color(0.72f, 0.82f, 1f);
+        glow.intensity = 1.2f;
+        glow.range = 8f;
+        lamp.transform.position = new Vector3(-3.2f, 3.8f, -9f);
     }
 
 }
