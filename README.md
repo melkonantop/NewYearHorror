@@ -7,7 +7,9 @@ A first-person New Year horror prototype for Unity 6. The apartment is generated
 - First-person movement, mouse look, sprint and crouch.
 - Interact system with on-screen prompts.
 - Runtime apartment blockout with living room props, bedroom props, kitchen counter, fridge, Christmas tree and balcony.
-- Open/close doors, room light switches and windows.\n- Two staged power outages and a hallway fuse-box interaction.\n- Optional dumpling-cooking sequence in the kitchen.
+- Open/close doors, room light switches and windows.
+- Two staged power outages and a hallway fuse-box interaction.
+- Optional dumpling-cooking sequence in the kitchen.
 - Intro quest chain: take off outerwear, get the decorations box from the balcony, decorate the tree, collect delivery, put groceries away.
 - Five hidden mandarin collectibles and a counter.
 - Flashlight on F.
@@ -15,6 +17,9 @@ A first-person New Year horror prototype for Unity 6. The apartment is generated
 - A hooded intruder with basic patrol, sight and running-noise awareness. It is activated after the intro quest chain.
 - A small original Snake mini-game on the computer.
 - Procedurally generated, original low-volume winter ambience.
+- Main menu with New Game, Continue, Settings and Exit.
+- Settings for ambience volume and mouse sensitivity, saved between launches.
+- PlayerPrefs objective-stage and collectible-count save helpers.
 - PlayerPrefs stage and collectible-count save helpers.
 
 ## Setup in an existing Unity 6 project
