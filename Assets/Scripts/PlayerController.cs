@@ -36,6 +36,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        mouseSensitivity = PlayerPrefs.GetFloat("NYH_SENSITIVITY", mouseSensitivity);
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
