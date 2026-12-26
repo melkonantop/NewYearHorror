@@ -29,6 +29,13 @@ public class MandarinCollectible : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    public static void ResetCounters()
+    {
+        Found = 0;
+        Total = 0;
+        RefreshCounter();
+    }
+
     public static void RegisterCounter(Text text)
     {
         counterText = text;
