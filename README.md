@@ -1,24 +1,47 @@
-# New Year Horror — Unity project
+# New Year Horror — Unity prototype
 
-Playable first-person prototype source for Unity 6.
+A first-person New Year horror prototype for Unity 6. The apartment is generated at runtime by scripts, so this repository currently contains source code rather than a finished Unity project with imported art assets and a ready-made scene.
 
-## Setup
-1. Open your Unity project.
-2. In the repository, open `Assets/Scripts`.
-3. Create the same folder in your Unity project's `Assets` folder.
-4. Download the C# files from this repository into that folder.
-5. In Unity, create an empty GameObject named `NewYearBootstrap` and add the `NewYearBootstrap` component.
-6. Press Play. The bootstrap builds a small apartment scene at runtime.
+## What is in this build
+
+- First-person movement, mouse look, sprint and crouch.
+- Interact system with on-screen prompts.
+- Runtime apartment blockout with living room props, bedroom props, kitchen counter, fridge, Christmas tree and balcony.
+- Open/close doors and room light switches.
+- Intro quest chain: take off outerwear, get the decorations box from the balcony, decorate the tree, collect delivery, put groceries away.
+- Five hidden mandarin collectibles and a counter.
+- Flashlight on F.
+- Closet and under-bed hiding interactions. The closet is safe; the bed is deliberately unsafe.
+- A hooded intruder with basic patrol, sight and running-noise awareness. It is activated after the intro quest chain.
+- A small original Snake mini-game on the computer.
+- Procedurally generated, original low-volume winter ambience.
+- PlayerPrefs stage and collectible-count save helpers.
+
+## Setup in an existing Unity 6 project
+
+1. Download this repository as ZIP.
+2. Copy the `Assets/Scripts` folder into the `Assets` folder of your Unity project.
+3. In the scene, create an empty GameObject named `GameManager`.
+4. Add the `NewYearBootstrap` component to it.
+5. In **Edit → Project Settings → Player → Active Input Handling**, choose **Both** (or **Input Manager (Old)**), then restart Unity if requested.
+6. Press Play.
+
+The bootstrap creates the apartment and player at runtime. Remove or disable any old prototype generator so that only one player and one bootstrap are active.
 
 ## Controls
-- WASD — move
-- Mouse — look
-- Left Shift — run
-- E — interact
-- Escape — release/capture mouse
 
-## Current scope
-This first uploaded build is a playable foundation: first-person movement, a generated apartment blockout, doors, lights, interaction prompts, and a small objective sequence. It is not yet the complete story game described in the design brief. More rooms, detailed props, quests, enemy AI, save system, minigame, and ending still need to be added and tested in Unity.
+| Key | Action |
+|---|---|
+| WASD | Move |
+| Mouse | Look |
+| Left Shift | Run |
+| Left Ctrl | Crouch |
+| E | Interact / enter or leave a hiding place |
+| F | Toggle flashlight |
+| Escape | Release / recapture mouse |
+| Arrow keys | Play the computer Snake mini-game |
+| Enter | Restart Snake after game over |
 
-## Compatibility
-Uses Unity's built-in 3D physics and legacy Input API. Set **Active Input Handling** to **Both** or **Input Manager (Old)** in Project Settings > Player.
+## Important status
+
+This is a larger playable foundation, not the finished full-length game yet. It has not been opened or tested in the user's Unity editor from this repository. The detailed apartment recreation, proper chapter progression, delivery/food/tea sequences, power outages and fuse box, final escape to the Alfa RM3, police ending, polished models/materials/lighting, menu/settings, and full save/continue flow remain to be built and tested.
