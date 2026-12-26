@@ -17,6 +17,11 @@ public class HidingSpot : MonoBehaviour
         item.onInteract.AddListener(ToggleHide);
     }
 
+    void Update()
+    {
+        if (occupied && occupant != null && !occupant.IsHidden) occupied = false;
+    }
+
     void ToggleHide()
     {
         if (occupant == null)
