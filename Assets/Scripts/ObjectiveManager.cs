@@ -23,8 +23,18 @@ public class ObjectiveManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        step = Mathf.Clamp(SaveGame.LoadStage(), 0, objectives.Length - 1);
         BuildHud();
         RefreshObjective();
+    }
+
+    void Start()
+    {
+        if (step >= objectives.Length - 1)
+        {
+            PowerFuseBox fuseBox = FindObjectOfType<PowerFuseBox>();
+            if (fuseBox != null) fuseBox.BeginSequence();
+        }
     }
 
     void BuildHud()
