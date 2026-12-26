@@ -28,7 +28,7 @@ public class WinterAmbience : MonoBehaviour
         source = gameObject.AddComponent<AudioSource>();
         source.clip = clip;
         source.loop = true;
-        source.volume = volume;
+        source.volume = PlayerPrefs.GetFloat("NYH_VOLUME", volume);
         source.spatialBlend = 0f;
         source.Play();
     }
