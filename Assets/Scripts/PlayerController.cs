@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     private float verticalVelocity;
     private bool hidden;
     private bool crouching;
+    private Vector3 hiddenExitPosition;
     private float standingHeight = 1.75f;
 
     public bool IsHidden => hidden;
@@ -46,7 +47,11 @@ public class PlayerController : MonoBehaviour
             Cursor.visible = locked;
         }
 
-        if (hidden) return;
+        if (hidden)
+        {
+            if (Input.GetKeyDown(KeyCode.E)) SetHidden(false, hiddenExitPosition);
+            return;
+        }
         Look();
         Move();
         UpdateCrouch();
