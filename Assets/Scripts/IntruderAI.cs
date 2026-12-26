@@ -17,6 +17,8 @@ public class IntruderAI : MonoBehaviour
 
     void Start()
     {
+        Renderer body = GetComponent<Renderer>();
+        if (body != null) body.enabled = false;
         if (player == null)
         {
             PlayerController found = FindObjectOfType<PlayerController>();
@@ -27,6 +29,8 @@ public class IntruderAI : MonoBehaviour
     public void Activate()
     {
         active = true;
+        Renderer body = GetComponent<Renderer>();
+        if (body != null) body.enabled = true;
     }
 
     void Update()
