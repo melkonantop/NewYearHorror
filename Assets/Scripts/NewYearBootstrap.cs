@@ -57,9 +57,9 @@ public class NewYearBootstrap : MonoBehaviour
         Cube("Entrance lintel", new Vector3(0f, 2.65f, -5f), new Vector3(5.2f, 0.7f, 0.2f), wallMat);
 
         // Interior partitions make a hall, living room and side rooms.
-        Cube("Hall divider A", new Vector3(-2.2f, 1.5f, -2.0f), new Vector3(0.15f, 3f, 6f), wallMat);
-        Cube("Hall divider B", new Vector3(2.2f, 1.5f, -2.0f), new Vector3(0.15f, 3f, 6f), wallMat);
-        Cube("Rear partition", new Vector3(0f, 1.5f, 1.3f), new Vector3(4.5f, 3f, 0.15f), wallMat);
+        // Open-plan blockout: keep paths clear while the detailed room layout is being built.
+
+
 
         // Furniture and recognisable room props.
         Cube("Sofa base", new Vector3(-3.9f, 0.45f, 2.7f), new Vector3(2.8f, 0.65f, 1.0f), darkMat);
@@ -79,6 +79,23 @@ public class NewYearBootstrap : MonoBehaviour
         BuildDoor("Entrance door", new Vector3(0f, 1.1f, -4.88f), 0f);
         BuildSwitch(new Vector3(-1.95f, 1.4f, -3.8f));
         BuildSwitch(new Vector3(1.95f, 1.4f, -3.8f));
+        BuildQuestItems();
+    }
+
+    void BuildQuestItems()
+    {
+        BuildQuestObject("Coat and shoes", new Vector3(0f, 0.35f, -4.25f), new Vector3(0.65f, 0.7f, 0.35f), redMat, "coat", "E — снять куртку и обувь");
+        BuildQuestObject("Holiday decorations box", new Vector3(3.9f, 0.28f, 3.8f), new Vector3(0.75f, 0.5f, 0.65f), redMat, "decorations", "E — взять коробку с украшениями");
+        BuildQuestObject("Tree decorations", new Vector3(-4.8f, 0.35f, 0.1f), new Vector3(0.55f, 0.45f, 0.45f), whiteMat, "tree", "E — украсить ёлку");
+        BuildQuestObject("Food delivery", new Vector3(0f, 0.3f, -3.15f), new Vector3(0.55f, 0.45f, 0.45f), woodMat, "delivery", "E — забрать доставку");
+    }
+
+    void BuildQuestObject(string label, Vector3 position, Vector3 scale, Material material, string questId, string prompt)
+    {
+        GameObject item = Cube(label, position, scale, material);
+        QuestItem questItem = item.AddComponent<QuestItem>();
+        questItem.questId = questId;
+        questItem.actionLabel = prompt;
     }
 
     void BuildTree(Vector3 position)
