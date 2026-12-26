@@ -80,6 +80,10 @@ public class NewYearBootstrap : MonoBehaviour
         BuildSwitch(new Vector3(-1.95f, 1.4f, -3.8f));
         BuildSwitch(new Vector3(1.95f, 1.4f, -3.8f));
         BuildQuestItems();
+        BuildBalcony();
+        BuildHidingSpots();
+        BuildMandarins();
+        BuildIntruder();
     }
 
     void BuildQuestItems()
@@ -88,6 +92,7 @@ public class NewYearBootstrap : MonoBehaviour
         BuildQuestObject("Holiday decorations box", new Vector3(3.9f, 0.28f, 3.8f), new Vector3(0.75f, 0.5f, 0.65f), redMat, "decorations", "E — взять коробку с украшениями");
         BuildQuestObject("Tree decorations", new Vector3(-4.8f, 0.35f, 0.1f), new Vector3(0.55f, 0.45f, 0.45f), whiteMat, "tree", "E — украсить ёлку");
         BuildQuestObject("Food delivery", new Vector3(0f, 0.3f, -4.55f), new Vector3(0.55f, 0.45f, 0.45f), woodMat, "delivery", "E — забрать доставку");
+        BuildQuestObject("Fridge groceries", new Vector3(4.5f, 0.35f, -3.1f), new Vector3(0.35f, 0.45f, 0.3f), whiteMat, "fridge", "E — убрать продукты в холодильник");
     }
 
     void BuildQuestObject(string label, Vector3 position, Vector3 scale, Material material, string questId, string prompt)
@@ -176,5 +181,6 @@ public class NewYearBootstrap : MonoBehaviour
 
         PlayerController controller = player.AddComponent<PlayerController>();
         controller.cameraPivot = cameraObject.transform;
+        cameraObject.AddComponent<FlashlightController>();
     }
 }
